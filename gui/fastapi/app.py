@@ -336,6 +336,7 @@ INDEX_HTML = r"""<!DOCTYPE html>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Travel Search</title>
+  <link rel="canonical" href="https://transport-search.org/">
   <link rel="icon" href="/favicon.ico">
   <!-- Google tag (gtag.js) -->
   <script async src="https://www.googletagmanager.com/gtag/js?id=G-XJE7QT0JR3"></script>
@@ -431,20 +432,18 @@ document.getElementById("q").addEventListener("keydown", e => {
 
 
 function updateURL(q) {
-  let urlQ = q;
-  if (!urlQ.startsWith('"') && !urlQ.startsWith("'")) {
-    urlQ = '"' + urlQ + '"';
-  }
   const url = new URL(window.location);
-  url.searchParams.set("q", urlQ);
-  window.history.pushState({}, "", url);
+  url.searchParams.set("q", q);
+  window.history.replaceState({}, "", url);
 }
 
-async function doSearch() {
+async function doSearch(syncUrl = true) {
   const q = document.getElementById("q").value.trim();
   if (!q) return;
   setStatus("Searching…");
-  updateURL(q);
+  if (syncUrl) {
+    updateURL(q);
+  }
   try {
     const r = await fetch("/api/search?q=" + encodeURIComponent(q));
     if (!r.ok) throw new Error((await r.json()).detail || r.statusText);
@@ -579,7 +578,7 @@ window.addEventListener("DOMContentLoaded", () => {
   if (q) {
     q = q.replace(/^["']|["']$/g, "");
     document.getElementById("q").value = q;
-    doSearch();
+    doSearch(false);
   }
 });
 </script>
@@ -588,5 +587,6 @@ window.addEventListener("DOMContentLoaded", () => {
 """
 
 @app.get("/", response_class=HTMLResponse)
+@app.head("/", response_class=HTMLResponse)
 def index():
     return INDEX_HTML
