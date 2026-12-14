@@ -14,6 +14,9 @@ module_test_add_suite (opentrep PartitionTestSuite PartitionTestSuite.cpp)
 module_test_add_suite (opentrep SliceTestSuite SliceTestSuite.cpp)
 module_test_add_suite (opentrep UnicodeTestSuite UnicodeTestSuite.cpp)
 
+set_tests_properties (SearchingTestSuitetst PROPERTIES DEPENDS IndexBuildingTestSuitetst)
+set_tests_properties (SliceTestSuitetst PROPERTIES DEPENDS IndexBuildingTestSuitetst)
+
 
 ##
 # Register all the test suites to be built and performed
