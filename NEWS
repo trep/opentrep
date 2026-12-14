@@ -1,4 +1,9 @@
 * 2026-12-14:
+- Version 0.09.03
+- Added CTest dependencies (DEPENDS IndexBuildingTestSuitetst) on SearchingTestSuite and SliceTestSuite to fix race condition during parallel test execution (ctest -j)
+
+
+* 2026-12-14:
 - Version 0.09.02
 - Fixed test suites to look up sample POR data from OPENTREP_POR_DATA_DIR environment variable or source directory before falling back to system installation directory
 
