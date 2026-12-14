@@ -6,6 +6,8 @@
 # Specify each test suite configuration
 
 ##
+add_definitions (-DOPENTREP_TEST_DATA_DIR="${CMAKE_SOURCE_DIR}/data/por")
+
 # * Boost-based (Spirit) parser test suite
 
 # With Protobuf

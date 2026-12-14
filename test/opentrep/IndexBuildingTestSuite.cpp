@@ -53,12 +53,38 @@ struct UnitTestConfig {
 };
 
 
+#include <cstdlib>
+
+namespace {
+  /**
+   * Helper to retrieve the POR data directory:
+   * 1. Environment variable OPENTREP_POR_DATA_DIR (if set)
+   * 2. Source-tree directory OPENTREP_TEST_DATA_DIR (if defined and sample file exists)
+   * 3. Fallback to installed directory OPENTREP_POR_DATA_DIR
+   */
+  std::string getPORDataDir() {
+    const char* const envDir = std::getenv ("OPENTREP_POR_DATA_DIR");
+    if (envDir != NULL && *envDir != 0) {
+      return std::string (envDir);
+    }
+#if defined(OPENTREP_TEST_DATA_DIR)
+    const std::string testDataDir (OPENTREP_TEST_DATA_DIR);
+    const std::string sampleFile = testDataDir + "/csv/test-optd-por-public.csv";
+    std::ifstream ifSample (sampleFile.c_str());
+    if (ifSample.good()) {
+      return testDataDir;
+    }
+#endif
+    return std::string (OPENTREP_POR_DATA_DIR);
+  }
+}
+
 // //////////// Constants for the tests ///////////////
 /**
  * File-path of the POR (points of reference) file.
  */
-const std::string K_POR_FILEPATH (OPENTREP_POR_DATA_DIR
-                                  "/csv/test-optd-por-public.csv");
+const std::string K_POR_FILEPATH (getPORDataDir()
+                                  + "/csv/test-optd-por-public.csv");
 
 /**
  * File-path of a single real-world OPTD POR record (QSW, As-Suwayda,
@@ -66,12 +92,9 @@ const std::string K_POR_FILEPATH (OPENTREP_POR_DATA_DIR
  * character ('アス=スワイダ'), used as a regression fixture (see
  * opentrep_alt_name_with_embedded_equals_and_valid_lang_code below).
  */
-const std::string K_POR_FILEPATH_QSW (OPENTREP_POR_DATA_DIR
-                                      "/csv/test-optd-por-qsw-as-suwayda.csv");
+const std::string K_POR_FILEPATH_QSW (getPORDataDir()
+                                      + "/csv/test-optd-por-qsw-as-suwayda.csv");
 
-/**
- * Xapian database/index file-path (directory containing the index).
- */
 const std::string X_XAPIAN_DB_FP ("/tmp/opentrep/test_traveldb");
 
 /**

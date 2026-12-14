@@ -5,6 +5,8 @@
 ##
 # Specify each test suite configuration
 
+add_definitions (-DOPENTREP_TEST_DATA_DIR="${CMAKE_SOURCE_DIR}/data/por")
+
 # * OpenTREP Test Suite
 module_test_add_suite (opentrep IndexBuildingTestSuite IndexBuildingTestSuite.cpp)
 module_test_add_suite (opentrep SearchingTestSuite SearchingTestSuite.cpp)

@@ -24,12 +24,38 @@
 // OpenTREP
 #include <opentrep/config/opentrep-paths.hpp>
 
+#include <cstdlib>
+
+namespace {
+  /**
+   * Helper to retrieve the POR data directory:
+   * 1. Environment variable OPENTREP_POR_DATA_DIR (if set)
+   * 2. Source-tree directory OPENTREP_TEST_DATA_DIR (if defined and sample file exists)
+   * 3. Fallback to installed directory OPENTREP_POR_DATA_DIR
+   */
+  std::string getPORDataDir() {
+    const char* const envDir = std::getenv ("OPENTREP_POR_DATA_DIR");
+    if (envDir != NULL && *envDir != 0) {
+      return std::string (envDir);
+    }
+#if defined(OPENTREP_TEST_DATA_DIR)
+    const std::string testDataDir (OPENTREP_TEST_DATA_DIR);
+    const std::string sampleFile = testDataDir + "/csv/test-world-schedule.csv";
+    std::ifstream ifSample (sampleFile.c_str());
+    if (ifSample.good()) {
+      return testDataDir;
+    }
+#endif
+    return std::string (OPENTREP_POR_DATA_DIR);
+  }
+}
+
 // //////////// Constants for the tests ///////////////
 /**
  * File-path of the POR (points of reference) file.
  */
-const std::string K_POR_FILEPATH (OPENTREP_POR_DATA_DIR
-                                  "/csv/test-world-schedule.csv");
+const std::string K_POR_FILEPATH (getPORDataDir()
+                                  + "/csv/test-world-schedule.csv");
 
 
 // Type definitions
