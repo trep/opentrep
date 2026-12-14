@@ -1,23 +1,25 @@
 * 2026-12-14:
-- Version 0.09.03
-- Added CTest dependencies (DEPENDS IndexBuildingTestSuitetst) on SearchingTestSuite and SliceTestSuite to fix race condition during parallel test execution (ctest -j)
+- Version 0.09.04
+- Added support for Python 3.16
 
+* 2026-12-14:
+- Version 0.09.03
+- Added CTest dependencies (DEPENDS IndexBuildingTestSuitetst) on SearchingTestSuite
+  and SliceTestSuite to fix race condition during parallel test execution (ctest -j)
 
 * 2026-12-14:
 - Version 0.09.02
-- Fixed test suites to look up sample POR data from OPENTREP_POR_DATA_DIR environment variable or source directory before falling back to system installation directory
-
+- Fixed test suites to look up sample POR data from OPENTREP_POR_DATA_DIR environment
+  variable or source directory before falling back to system installation directory
 
 * 2026-10-03:
 - Version 0.09.01
 - Added support for filtering keywords with a minus sign (e.g. -bridge)
 
-
 * 2026-10-02:
 - Version 0.08.03
 - Fixed Xapian indexer document length normalization for major hubs
 - Increased default Xapian matching set size from 30 to 300 to prevent premature results cutoff
-
 
 * 2026-09-20:
 - Version 0.08.02
