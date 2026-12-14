@@ -1,3 +1,7 @@
+* Mon Dec 14 2026 Denis Arnaud <denis.arnaud_fedora at m4x.org> - 0.09.02
+- Fixed test suites to look up sample POR data from OPENTREP_POR_DATA_DIR environment variable or source directory before falling back to system installation directory
+
+
 * Sat Oct 03 2026 Denis Arnaud <denis.arnaud_fedora at m4x.org> - 0.09.01
 - Added support for filtering keywords with a minus sign (e.g. -bridge) by appending them to the Xapian query string as NOT filters
 
